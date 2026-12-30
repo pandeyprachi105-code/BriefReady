@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BriefReady | AI Project Brief Generator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">Brief<span>Ready</span></div>
+        <div class="nav-tag">AI-Powered Project Clarity</div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <div class="hero-badge">SMART REQUIREMENT ANALYSIS</div>
+
+            <h1>Turn Unclear Requests Into <span>Clear Project Briefs.</span></h1>
+
+            <p>
+                Paste a client's project request and let BriefReady identify
+                confirmed requirements, unclear details, missing information,
+                and the questions you should ask.
+            </p>
+        </section>
+
+        <section class="input-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Enter Project Request</h2>
+                    <p>Paste the message received from your client.</p>
+                </div>
+
+                <span class="step-label">STEP 01</span>
+            </div>
+
+            <form id="analyzeForm">
+
+                <textarea
+                    id="projectRequest"
+                    placeholder="Example: I need a modern website for my business. It should look professional and be easy to use. I need it soon. Please include all important features..."
+                    maxlength="12000"
+                    required></textarea>
+
+                <div class="input-footer">
+                    <span id="characterCount">0 / 12000 characters</span>
+
+                    <button type="button" id="clearButton" class="clear-button">
+                        Clear
+                    </button>
+                </div>
+
+                <div id="errorBox" class="error-box" role="alert" hidden></div>
+
+                <button type="submit" id="analyzeButton" class="primary-button">
+                    Analyse Project Request →
+                </button>
+
+                <div id="loading" class="loading-box" hidden>
+                    <div class="spinner"></div>
+                    <span>Analysing your project request...</span>
+                </div>
+
+            </form>
+        </section>
+
+        <section id="results" hidden>
+
+            <div class="results-heading">
+                <div>
+                    <span class="step-label">STEP 02</span>
+                    <h2 id="projectTitle">Project Analysis</h2>
+                    <p id="summaryText"></p>
+                </div>
+
+                <button id="newAnalysisButton" class="secondary-button">
+                    + New Analysis
+                </button>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="analysis-card confirmed-card">
+                    <div class="card-heading">
+                        <h3>✓ Confirmed Requirements</h3>
+                    </div>
+                    <p class="card-description">
+                        Requirements explicitly supported by the request.
+                    </p>
+                    <div id="confirmedList" class="item-list"></div>
+                </div>
+
+                <div class="analysis-card unclear-card">
+                    <div class="card-heading">
+                        <h3>! Unclear Requirements</h3>
+                    </div>
+                    <p class="card-description">
+                        Requirements that need further clarification.
+                    </p>
+                    <div id="unclearList" class="item-list"></div>
+                </div>
+
+                <div class="analysis-card missing-card">
+                    <div class="card-heading">
+                        <h3>＋ Missing Information</h3>
+                    </div>
+                    <p class="card-description">
+                        Important details not provided by the client.
+                    </p>
+                    <div id="missingList" class="item-list"></div>
+                </div>
+
+                <div class="analysis-card ambiguous-card">
+                    <div class="card-heading">
+                        <h3>⌕ Ambiguous Terms</h3>
+                    </div>
+                    <p class="card-description">
+                        Vague expressions that could have multiple meanings.
+                    </p>
+                    <div id="ambiguousList" class="item-list"></div>
+                </div>
+
+            </div>
+
+            <section class="content-card">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="step-label">GENERATED OUTPUT</span>
+                        <h2>Editable Project Brief</h2>
+                        <p>Review and edit the generated brief before sharing.</p>
+                    </div>
+
+                    <button id="copyBriefButton" class="secondary-button">
+                        Copy Brief
+                    </button>
+                    <button type="button" id="downloadBriefButton" class="btn btn-primary">
+                        Download Project Brief (PDF)
+                    </button>
+                </div>
+
+                <textarea id="briefEditor" class="brief-editor"></textarea>
+
+            </section>
+
+            <section class="content-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Deliverables Checklist</h2>
+                        <p>Track the confirmed tasks for this project.</p>
+                    </div>
+                </div>
+
+                <div id="checklistList" class="checklist-list"></div>
+
+            </section>
+
+            <section class="content-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Client Clarification Questions</h2>
+                        <p>Prioritised questions to resolve uncertainty.</p>
+                    </div>
+
+                    <button id="copyQuestionsButton" class="secondary-button">
+                        Copy Questions
+                    </button>
+                </div>
+
+                <div id="questionsList" class="item-list"></div>
+
+            </section>
+
+            <section class="content-card original-card">
+
+                <h2>Original Client Request</h2>
+
+                <p>
+                    Use the original message to cross-check the generated
+                    requirements and evidence.
+                </p>
+
+                <pre id="originalRequestDisplay"></pre>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>BriefReady — Bring clarity to every project.</p>
+        <p>AI-assisted analysis. Always review requirements before sharing.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
