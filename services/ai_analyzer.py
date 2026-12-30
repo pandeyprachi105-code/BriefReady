@@ -33,7 +33,7 @@ def clean_json_response(response_text):
 
     response_text = response_text.strip()
 
-    # Remove Markdown JSON code fences if present
+    # Remove Markdown JSON code fences
     if response_text.startswith("```"):
         lines = response_text.splitlines()
 
@@ -45,8 +45,18 @@ def clean_json_response(response_text):
 
         response_text = "\n".join(lines).strip()
 
-    return json.loads(response_text)
+    try:
+        return json.loads(response_text)
 
+    except json.JSONDecodeError as error:
+        print("Gemini returned invalid JSON.")
+        print(f"JSON error: {error}")
+        print(f"Response excerpt: {response_text[:1500]}")
+
+        raise ValueError(
+            "Gemini returned an invalid JSON response. "
+            "Please try again."
+        ) from error
 
 # --------------------------------------------------
 # GEMINI RETRY HANDLER
